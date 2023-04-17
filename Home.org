@@ -1,0 +1,144 @@
+Welcome to the phgism wiki!
+
+* Mesh generation
+
+
+
+** General
+
+
+| 3D bdry markers |                                                |
+|-----------------+------------------------------------------------|
+|               3 | lateral face, velociy normal component is zero |
+|               4 | ice divide,  velociy all components zero       |
+|               5 | calving front                                  |
+|              13 | top surface                                    |
+|              17 | bottome, could be frozen, slip, or floating    |
+
+** Examples
+
+
+*** ISMIP-HOM
+
+
+**** Mesh  
+1. Generate 2D structured mesh
+   #+begin_src shell
+   $ make
+   $ ./struct2d Lx Ly nx ny
+   #+end_src
+   Output files: box.node, box.elem.
+
+2. Use =triangle= program to generate edge and neigbour info
+   #+begin_src shell
+   $ ../triangle -rne box
+   #+end_src
+   Output files: box.1.node, box.1.elem box.1.neigh box.1.edge
+
+   /Note: the =triangle= program takes triangle verties in *clockwize* direction, other direction may confuse the problem about inner or outer region./
+   
+3. To prism
+   #+begin_src shell
+   $ ../triangle2prism box.1 ../layers/layers5.N.dat
+   #+end_src
+
+
+**** Data
+
+1. Use ./simple-data to generate topo and beta data.
+   #+begin_src shell
+   $ make
+   $ ./simple-data --case A --Lx 80e3 --Ly 80e3 --theta 0.5 --nx 80 --ny 80  --beta_x 0 --beta_y 0 testA.nc
+   #+end_src
+   In the above example, the test case A topo profile is used, the values of Lx, Ly, nx and ny are set, and no beta data is used.
+
+   #+begin_src shell
+   $ ./simple-data --case C --Lx 80e3 --Ly 80e3 --theta 0.1 --nx 80 --ny 80  --beta_x 1 --beta_y 1 testC.nc
+   #+end_src
+   In the above example, the test case C topo profile is used, the values of Lx, Ly, nx and ny are set, and beta varies in both x and y directions.
+
+
+2. Use gnuplot to check the generated data.
+   #+begin_src shell
+   $ gnuplot 
+   > load "check-dat.glt"
+   #+end_src
+   Modify the file "check-dat.glt" to change plot of topo and beta square.
+   
+
+
+**** Batch generation
+
+1. Use batch.sh to generate all testcase files   
+   #+begin_src shell
+   $ ./batch.sh
+   #+end_src
+
+*** MISMIP+
+
+Another way to make a mesh that PHGISM needs is to use a different code developed by Lili Ju, which is also based on Triangle but has a different interface. First, enter the directory
+
+   #+begin_src shell
+   $ cd ism-mesh/meshing/ann/ann_1.1.2/
+   $ make linux-g++
+   #+end_src
+
+After installing ann, we then go to the directory mesh-gen
+
+   #+begin_src shell
+   $ cd ism-mesh/meshing/mesh-gen
+   $ make
+   #+end_src
+
+We will have several executables, mesh_init, mesh_opti, mesh_refi, triangle and showme. The executable showme is for showing the mesh. For the MISMIP+ example, we need mesh_init and triangle (we do not need optimize and refine the mesh). Additionally, we also need a code that extrude a 2D mesh to 3D, triangle2prism. Go back to the ism-mesh directory,
+
+   #+begin_src shell
+   $ export LD_LIBRARY_PATH=/public3/home/sc72313/wleng/Setup/netcdf-c-4.9.0/install/lib:$LD_LIBRARY_PATH
+   $ gcc -o triangle2prism triangle2prism.c -Wall -g -I/public3/home/sc72313/wleng/Setup/netcdf-c-4.9.0/install/include -L/public3/hom    e/sc72313/wleng/Setup/netcdf-c-4.9.0/install/lib -lnetcdf
+   #+end_src
+
+At different machines, a different netcdf installation path should be given.
+
+We then go the directory
+
+   #+begin_src shell
+   $ cd /public3/home/sc72313/phgism_examples/mismip+/mesh
+   #+end_src
+
+and copy mesh_init, triangle and triangle2prism to it
+
+   #+begin_src shell
+   $ cp mesh_init triangle triangle2prism ./ 
+   #+end_src
+
+After all of those executables are prepared, we need to prepare the polygon file as an input for producing the 2D mesh. In this case, it is given in a MATLAB script, and we can run it by octave
+
+   #+begin_src shell
+   $ octave get_geo_progress_poly.m
+   #+end_src
+
+This will produce a file called mesh.poly. In this file, three different boundary marker (lateral:3, divide:4, calving:5) are set. Then we run
+
+   #+begin_src shell
+   $ ./mesh_init -f mesh.poly
+   #+end_src
+
+Then, several mesh files input.1.* are produced, and we can make a uniform z (0, 1) 3D mesh by
+
+   #+begin_src shell
+   $ ./triangle2prism input.1 layers/layers5.N.dat
+   #+end_src
+
+where the layers5.N.dat is a vertical layering file which can be found in the directory layers. This finally give us a meshing file, mesh.nc, and we can use it for model runs.
+
+
+*** Greenland
+
+
+*** MISMIP
+
+
+*** EISMINT-II
+
+
+*** NEGIS
