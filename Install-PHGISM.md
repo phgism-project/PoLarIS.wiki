@@ -1,3 +1,5 @@
+The following steps are tested under Ubuntu 22.04
+
 ## Step 1: install prerequisite packages
 
 	sudo apt install build-essentials
