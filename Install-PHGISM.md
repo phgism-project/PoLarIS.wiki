@@ -1,8 +1,8 @@
 ## Step 1: install prerequisite packages
 
-sudo apt install build-essentials
-sudo apt install gcc g++ gfortran mpich
-sudo apt install libblas-dev liblapack-dev
+ sudo apt install build-essentials
+ sudo apt install gcc g++ gfortran mpich
+ sudo apt install libblas-dev liblapack-dev
 
 ## Step 2: install PETSc
 
