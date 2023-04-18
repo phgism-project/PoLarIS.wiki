@@ -10,6 +10,7 @@ Download PETSc-3.5.4 from here:
 http://ftp.mcs.anl.gov/pub/petsc/release-snapshots/petsc-3.5.4.tar.gz
 
 Unzip the package, and compile PETSc,
+
 	./configure --download-fblaslapack --download-mumps
 	make
 
