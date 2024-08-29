@@ -5,3 +5,15 @@ It is developed by a finite element method based on the Stokes and first order (
 EISMINT experiment:
 
 ![EISMINT experiment](https://github.com/phgism-project/PoLarIS-images/blob/main/UcutA.jpg)
+
+ISMIP-HOM：
+![ISMIP-HOM](https://github.com/phgism-project/PoLarIS-images/blob/main/surf_at_1000.jpg)
+
+MISMIP3d:
+![MISMIP3d](https://github.com/phgism-project/PoLarIS-images/blob/main/mismip3d.png)
+
+East Rongbuk Glacier:
+![ERG](https://github.com/phgism-project/PoLarIS-images/blob/main/ERG.png)
+
+Greenland Ice Sheet:
+![GrIS](https://github.com/phgism-project/PoLarIS-images/blob/main/greenland_vel_sur.jpg)
